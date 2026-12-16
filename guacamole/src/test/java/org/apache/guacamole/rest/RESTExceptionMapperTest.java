@@ -24,10 +24,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import javax.inject.Singleton;
-import javax.ws.rs.GET;
-import javax.ws.rs.Path;
-import javax.ws.rs.core.SecurityContext;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
 import org.apache.guacamole.GuacamoleException;
 import org.apache.guacamole.GuacamoleResourceNotFoundException;
 import org.apache.guacamole.GuacamoleUnauthorizedException;
@@ -151,7 +149,7 @@ public class RESTExceptionMapperTest {
     private int get(String path, String token) throws Exception {
         URI base = URI.create("http://localhost/");
         ContainerRequest request = new ContainerRequest(base,
-                base.resolve(path + "?token=" + token), "GET", (SecurityContext) null,
+                base.resolve(path + "?token=" + token), "GET", null,
                 new MapPropertiesDelegate(), null);
         ContainerResponse response = application.apply(request).get();
         return response.getStatus();

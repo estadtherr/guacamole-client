@@ -58,8 +58,8 @@ public class RESTExceptionMapper implements ExceptionMapper<Throwable> {
      * injection would forever refer to the first request processed.
      */
     @Context
-    private javax.inject.Provider<ContainerRequest> requestProvider;
-    
+    private jakarta.inject.Provider<ContainerRequest> requestProvider;
+
     /**
      * The authentication service associated with the currently active session.
      */
